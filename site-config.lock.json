@@ -9,7 +9,7 @@
     "github.repoApi": "https://api.github.com/repos/MoeShinn/moeshinn.github.io",
     "site.githubPagesUrl": "https://moeshinn.github.io",
     "site.url": "https://shinn.210z.dev",
-    "thirdParty.donateMedia": "https://vnerteam.github.io/musicbox",
+    "thirdParty.donateMedia": "https://w210z.github.io/musicbox",
     "thirdParty.giscusClient": "https://giscus.app/client.js",
     "thirdParty.vietqrImage": "https://img.vietqr.io/image"
   }
