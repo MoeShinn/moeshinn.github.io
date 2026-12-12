@@ -27,10 +27,7 @@
 // /counter-api-cf.
 // IMPORTANT: fill these in with your real values after following
 // /counter-api-cf/README.md.
-const COUNTERS_REPO_OWNER = "MoeShinn"; // GitHub username/org
-const COUNTERS_REPO_NAME = "api-counters"; // the SEPARATE repo that only holds counter .json files
-const COUNTERS_BRANCH = "main";
-const COUNTERS_RAW_BASE = `https://raw.githubusercontent.com/${COUNTERS_REPO_OWNER}/${COUNTERS_REPO_NAME}/${COUNTERS_BRANCH}`;
+const COUNTERS_RAW_BASE = "https://raw.githubusercontent.com/MoeShinn/api-counters/main"; // đồng bộ từ site-config.json (github.countersRaw)
 const COUNTER_API_BASE = "https://n238.git-api.workers.dev"; // your deployed Cloudflare Worker URL
 const COUNTER_TYPE = "view"; // matches a key in the Worker's COUNTER_TYPES env var
 
