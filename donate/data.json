@@ -31,10 +31,10 @@
     "volume": 50,
     "imgW": 200,
     "imgH": 200,
-    "image": "https://vnerteam.github.io/musicbox/gif_donate_1.gif",
+    "image": "https://w210z.github.io/musicbox/gif_donate_1.gif",
     "h1": "§l§c{DISPLAY NAME}§r §fđã donate §o§a{AMOUNT}§r§evnđ§r",
     "mes": "§f{MESSENGER}",
-    "sound": "https://vnerteam.github.io/musicbox/sound_donate_1.mp3",
+    "sound": "https://w210z.github.io/musicbox/sound_donate_1.mp3",
     "css": ".alert{gap:12px;padding:16px;max-width:900px}\n.h1{font-size:44px;font-weight:700;text-shadow:0 2px 6px #000}\n.mes{font-size:30px;text-shadow:0 2px 6px #000;word-break:break-word}"
   },
   "tts": {
