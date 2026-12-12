@@ -19,7 +19,9 @@
      4. Trang Sản phẩm: dựng sẵn HTML thật (+ SEO, JSON-LD) cho /product/ và từng /product/<id>/ từ product/data.json,
         dọn thư mục mục đã xóa (dùng chung product/js/productgen.js với admin).
 
-   Chạy:   node tools/prerender.js           (ghi file)
+   0. Đồng bộ URL từ site-config.json: đổi URL ở đó rồi chạy prerender là mọi file trong repo tự đổi theo (tools/siteconfig.js).
+
+  Chạy:   node tools/prerender.js           (ghi file)
            node tools/prerender.js --check   (không ghi; thoát mã 1 nếu có file cần cập nhật)
 
    Nội dung dựng sẵn nằm giữa cặp chú thích <!--pre:tên-->…<!--/pre:tên--> — chạy lại bao nhiêu lần cũng
@@ -28,14 +30,21 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+
+/* Bước 0 — đồng bộ URL từ site-config.json (xem tools/siteconfig.js). PHẢI chạy trước mọi thứ bên dưới:
+   các file JS/HTML/JSON được thay URL xong thì phần còn lại của script mới nạp chúng. */
+const ROOT = path.resolve(__dirname, "..");
+const CHECK = process.argv.includes("--check");
+const CFG = require("./siteconfig.js").apply(ROOT, { check: CHECK });
+if (CFG) {
+  CFG.notes.forEach((n) => console.log("[site-config] " + n));
+}
+
 const PG = require("../product/js/productgen.js");
 const AG = require("../assets/album/albumgen.js");
 const POSTGEN = require("../admin/js/postgen.js");
 const TG = require("../tool/js/toolgen.js");
 let PF = null; try { PF = require("../profile/js/profilegen.js"); } catch (e) { console.warn("Bỏ qua trang /profile: " + e.message); }
-
-const ROOT = path.resolve(__dirname, "..");
-const CHECK = process.argv.includes("--check");
 
 /* ---------------- Tiện ích ---------------- */
 const rd = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -77,7 +86,7 @@ const donate = json("donate/data.json", { methods: [] });
 const siteLinks = json("site-links.json", []);
 const posts = json("post/data/posts.json", []);
 const seo = settings.seo || {};
-const SITE = String(seo.siteUrl || "https://shinn.210z.dev").replace(/\/$/, "");
+const SITE = String((CFG && CFG.site) || seo.siteUrl || "https://shinn.210z.dev").replace(/\/$/, ""); // ưu tiên site-config.json
 const SITE_NAME = seo.siteName || (data.profile && data.profile.name) || "Shinn Koe";
 const profile = data.profile || {};
 const avatar = profile.avatar || "/assets/avatar/avatar.webp";
@@ -462,6 +471,7 @@ function buildLlms() {
 
 /* ---------------- Chạy ---------------- */
 const changed = [];
+if (CFG) CFG.changed.forEach((f) => changed.push(f + " (site-config)"));
 function put(rel, next) {
   const cur = exists(rel) ? rd(rel) : null;
   if (cur === next) return;

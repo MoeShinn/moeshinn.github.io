@@ -1,0 +1,16 @@
+{
+  "_note": "Tự sinh bởi tools/siteconfig.js — các URL đã áp dụng lần trước. Đừng sửa tay, hãy sửa site-config.json.",
+  "values": {
+    "api.admin": "https://admin-api.git-api.workers.dev",
+    "api.counter": "https://n238.git-api.workers.dev",
+    "api.donate": "https://donate-api.git-api.workers.dev",
+    "github.countersRaw": "https://raw.githubusercontent.com/MoeShinn/api-counters/main",
+    "github.profile": "https://github.com/MoeShinn",
+    "github.repoApi": "https://api.github.com/repos/MoeShinn/moeshinn.github.io",
+    "site.githubPagesUrl": "https://moeshinn.github.io",
+    "site.url": "https://shinn.210z.dev",
+    "thirdParty.donateMedia": "https://vnerteam.github.io/musicbox",
+    "thirdParty.giscusClient": "https://giscus.app/client.js",
+    "thirdParty.vietqrImage": "https://img.vietqr.io/image"
+  }
+}

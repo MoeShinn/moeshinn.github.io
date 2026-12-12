@@ -1,0 +1,30 @@
+{
+  "_note": "FILE CẤU HÌNH URL DUY NHẤT. Muốn đổi URL nào thì sửa giá trị ở đây (không để dấu / ở cuối), rồi chạy: node tools/prerender.js — script tự thay URL cũ bằng URL mới ở mọi file trong repo. Trên GitHub: tab Actions → Prerender → Run workflow.",
+
+  "site": {
+    "_note": "url = địa chỉ website chính (trùng với file CNAME). Đổi url thì domain trong CNAME cũng được đổi theo.",
+    "url": "https://shinn.210z.dev",
+    "githubPagesUrl": "https://moeshinn.github.io"
+  },
+
+  "api": {
+    "_note": "Địa chỉ các Cloudflare Worker. Đổi ở đây xong nhớ deploy/đổi tên Worker tương ứng trên Cloudflare.",
+    "admin": "https://admin-api.git-api.workers.dev",
+    "counter": "https://n238.git-api.workers.dev",
+    "donate": "https://donate-api.git-api.workers.dev"
+  },
+
+  "github": {
+    "_note": "profile = trang GitHub của bạn (dùng cho mọi link release/repo); countersRaw = nơi đọc bộ đếm lượt xem/tải; repoApi = API repo của web này (trang /admin/download).",
+    "profile": "https://github.com/MoeShinn",
+    "countersRaw": "https://raw.githubusercontent.com/MoeShinn/api-counters/main",
+    "repoApi": "https://api.github.com/repos/MoeShinn/moeshinn.github.io"
+  },
+
+  "thirdParty": {
+    "_note": "Dịch vụ bên ngoài: giscus (bình luận), VietQR (mã QR donate), nơi chứa ảnh/âm thanh alert donate.",
+    "giscusClient": "https://giscus.app/client.js",
+    "vietqrImage": "https://img.vietqr.io/image",
+    "donateMedia": "https://vnerteam.github.io/musicbox"
+  }
+}
