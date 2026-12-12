@@ -25,6 +25,6 @@
     "_note": "Dịch vụ bên ngoài: giscus (bình luận), VietQR (mã QR donate), nơi chứa ảnh/âm thanh alert donate.",
     "giscusClient": "https://giscus.app/client.js",
     "vietqrImage": "https://img.vietqr.io/image",
-    "donateMedia": "https://vnerteam.github.io/musicbox"
+    "donateMedia": "https://w210z.github.io/musicbox"
   }
 }
