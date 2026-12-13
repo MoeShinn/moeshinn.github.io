@@ -24,6 +24,12 @@
       "icon": "youtube",
       "label": "YouTube 🇻🇳",
       "url": "https://www.youtube.com/channel/UCoZR9unQFHLfqoOQ22lPcGA"
+    },
+    {
+      "id": "youtube-mxlzkt1n",
+      "icon": "discord",
+      "label": "Server Discord - Myya",
+      "url": "https://discord.gg/9BWThKSaKT"
     }
   ]
 }
