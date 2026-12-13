@@ -1,21 +1,21 @@
 # ============================================================
-#  site-ui.toml — CẤU HÌNH GIAO DIỆN (cổng vào, nhạc, đồng hồ, hiệu ứng)
-#  Sửa giá trị rồi lưu/commit là có hiệu lực, KHÔNG cần chạy prerender.
-#  Dòng bắt đầu bằng # là ghi chú. Chữ để trong "ngoặc kép", số và true/false thì không.
+#  site-ui.toml — CẤU HÌNH GIAO DIỆN (cổng vào, nhạc, đồng hồ, hiệu ứng, menu)
+#  File này được ghi bởi trang /admin/ui. Bạn vẫn có thể sửa tay: dòng bắt đầu bằng # là ghi chú.
+#  Có hiệu lực sau khi GitHub Pages cập nhật (khoảng 1 phút), KHÔNG cần chạy prerender.
 # ============================================================
 
 [gate]                       # Màn hình cổng kiểu Genshin ở trang chủ
 enabled  = true              # false = tắt hẳn cổng, vào thẳng trang chủ
-once     = "always"         # "session" = chỉ hiện 1 lần mỗi lần mở web (tab) | "always" = LẦN NÀO vào trang chủ cũng hiện cổng | "never" = không bao giờ hiện
+once     = "always"         # "session" = 1 lần mỗi lần mở web | "always" = lần nào vào trang chủ cũng hiện | "never" = không hiện
 mode     = "doors"           # "doors" = cửa tách 2 bên (điện thoại: tách trên/dưới) | "fade" = mờ dần
 title    = "Shinn Koe"       # Chữ lớn phía trên huy hiệu
-hint     = ""                # Chữ nhỏ dưới huy hiệu (để trống = không hiện chữ nào)
-orb_x    = 50                # Vị trí huy hiệu theo chiều ngang (0-100, tính theo % màn hình)
-orb_y    = 58                # Vị trí huy hiệu theo chiều dọc  (0-100)
+hint     = ""                # Chữ nhỏ dưới huy hiệu (để trống = không hiện)
+orb_x    = 50                # Vị trí huy hiệu theo chiều ngang (0-100, % màn hình)
+orb_y    = 58                # Vị trí huy hiệu theo chiều dọc (0-100)
 orb_size = 190               # Kích thước huy hiệu (px) trên máy tính
 duration = 1700              # Thời gian chuyển cảnh (mili giây)
 
-[music]                      # Nhạc nền, bắt đầu phát khi bấm huy hiệu (trình duyệt chỉ cho phát sau khi người dùng chạm)
+[music]                      # Nhạc nền, phát khi bấm huy hiệu (trình duyệt chỉ cho phát sau khi người dùng chạm)
 enabled  = true
 url      = "https://w210z.github.io/musicbox/Beach-Sakura-Girl.mp3"   # Link file mp3 trực tiếp
 title    = "Beach"
@@ -24,18 +24,18 @@ volume   = 0.28               # 0 đến 1
 loop     = true
 autoplay_after_gate = true   # true = tự phát khi bấm huy hiệu | false = người dùng tự bấm play
 
-[clock]                      # Đồng hồ ở giữa phía dưới (thay cho bộ đếm lượt ghé)
+[clock]                      # Đồng hồ ở giữa phía dưới trang chủ
 enabled  = true
 label    = "VN"
 timezone = "Asia/Ho_Chi_Minh"
 hour12   = false             # true = 12 giờ (AM/PM)
-show_date = true             # Hiện thêm ngày/tháng
+show_date = true
 
 [effects]
-respect_reduced_motion = true   # true = máy bật "giảm chuyển động" thì web giảm hiệu ứng (tốt cho người nhạy cảm) | false = bỏ qua cài đặt đó, luôn chạy đầy đủ hiệu ứng
-click       = "feather"   # Hiệu ứng khi click/chạm: "feather" = lông vũ bung ra | "ring" = vòng sóng | "none" = tắt
+respect_reduced_motion = true   # true = máy bật "giảm chuyển động" thì web giảm hiệu ứng | false = luôn chạy đầy đủ
+click       = "ring"   # Hiệu ứng khi click/chạm: "feather" = lông vũ | "ring" = vòng sóng | "none" = tắt
 click_count = 9           # Số chiếc lông mỗi lần click (3-16)
-particles = 24               # Số bong bóng + tia sáng bay ở trang chủ (0 = tắt; máy yếu nên để 12-20)
+particles = 24               # Số bong bóng + tia sáng bay ở trang chủ (0 = tắt)
 particles_inner = 14         # Như trên nhưng cho các trang còn lại
 reveal    = true             # Các phần tử hiện dần lần lượt khi vào trang
 
@@ -44,12 +44,11 @@ cyan = "#19c3e6"
 aqua = "#7fe9f2"
 ink  = "#0b3a53"             # Màu chữ chính
 
-[profile]                    # Thẻ hồ sơ nhỏ ở góc trái trang chủ (tên + ảnh lấy từ trang chủ). Bấm vào thẻ để xòe menu.
-status_text = "Đang online"  # Chữ trong viên trạng thái dưới tên
+[profile]                    # Thẻ hồ sơ nhỏ ở góc trái trang chủ (tên + ảnh lấy từ mục Cài đặt). Bấm vào thẻ để xòe menu.
+status_text = "Đang bận"  # Chữ trong viên trạng thái dưới tên
 
-# Vòng TRONG của menu xòe = danh mục của web. Thêm/bớt/đổi thứ tự bằng cách sửa các khối [menu.xxx] bên dưới.
-# img = ảnh biểu tượng (đang là ảnh tạm trong assets/menu/ — thay bằng ảnh của bạn, giữ nguyên tên file hoặc sửa đường dẫn ở đây).
-# Khi rê chuột vào, chữ "label" hiện chéo phía trên-phải con trỏ.
+# Vòng TRONG của menu xòe = danh mục của web. Mỗi khối [menu.xxx] là một biểu tượng, theo thứ tự từ trên xuống.
+# img = ảnh biểu tượng. Khi rê chuột vào, chữ "label" hiện chéo phía trên-phải con trỏ.
 [menu.donate]
 label = "Donate"
 href  = "/donate/"
@@ -73,4 +72,4 @@ img   = "/assets/menu/vtuber.webp"
 
 [channels]                   # Vòng NGOÀI của menu xòe = các kênh (YouTube, Telegram, Discord…)
 enabled = true
-source  = "/channel/data.json"   # Sửa danh sách kênh ở /admin → Kênh, không cần sửa ở đây
+source  = "/channel/data.json"   # Sửa danh sách kênh ở /admin → Kênh
