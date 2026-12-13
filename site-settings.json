@@ -79,14 +79,14 @@
     "login": true,
     "loginFail": true,
     "views": {
-      "enabled": true,
+      "enabled": false,
       "thresholds": [
         100,
         1000
       ]
     },
     "downloads": {
-      "enabled": true,
+      "enabled": false,
       "thresholds": [
         50,
         100,
