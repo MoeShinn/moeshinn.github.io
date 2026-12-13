@@ -72,9 +72,3 @@ img   = "/assets/menu/vtuber.webp"
 [channels]                   # Vòng NGOÀI của menu xòe = các kênh (YouTube, Telegram, Discord…)
 enabled = true
 source  = "/channel/data.json"   # Sửa danh sách kênh ở /admin → Kênh, không cần sửa ở đây
-
-[cards]                      # Thẻ nổi nối bằng đường kẻ (chỉ hiện trên màn hình rộng từ 1100px)
-enabled      = true
-status_title = "Trạng thái"
-status_text  = "Đang online"
-status_sub   = ""            # Dòng phụ (để trống = không hiện)

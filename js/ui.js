@@ -11,7 +11,6 @@
     music: { enabled: false, url: "", title: "", artist: "", volume: 0.5, loop: true, autoplay_after_gate: true },
     clock: { enabled: true, label: "VN", timezone: "Asia/Ho_Chi_Minh", hour12: false, show_date: true },
     effects: { ripple: true, particles: 24, particles_inner: 14, reveal: true },
-    cards: { enabled: true, status_title: "Trạng thái", status_text: "Đang online", status_sub: "" },
     colors: { cyan: "#19c3e6", aqua: "#7fe9f2", ink: "#0b3a53" },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" ? merge(a[k] || {}, b[k]) : b[k]; return a; };
@@ -43,7 +42,7 @@
   }
 
   /* ---------- Hiện dần ---------- */
-  const revealTargets = () => [".ds-me", ".ds-player", ".ds-clock", ".ds-cards"].map((q) => $(q)).filter(Boolean);
+  const revealTargets = () => [".ds-me", ".ds-player", ".ds-clock"].map((q) => $(q)).filter(Boolean);
   const prepReveal = () => { if (C.effects.reveal && !still) revealTargets().forEach((e, i) => { e.style.setProperty("--i", i); e.classList.add("rv"); }); };
   const runReveal = () => requestAnimationFrame(() => requestAnimationFrame(() => revealTargets().forEach((e) => e.classList.add("in"))));
 
@@ -55,7 +54,7 @@
     const g = C.gate, root = el("div", "gate" + (g.mode === "fade" ? " fade" : ""),
       `<div class="gate-half gate-a"></div><div class="gate-half gate-b"></div><div class="gate-ui">` +
       (g.title ? `<h1 class="gate-title">${esc(g.title)}</h1>` : "") +
-      `<button type="button" class="gate-orb" aria-label="${esc(g.hint || g.title || "Vào trang")}"><i class="w w1"></i><i class="w w2"></i><img src="/assets/gate/orb.webp" alt="" draggable="false"></button>` +
+      `<button type="button" class="gate-orb" aria-label="${esc(g.hint || g.title || "Vào trang")}"><img src="/assets/gate/orb.webp" alt="" draggable="false"></button>` +
       (g.hint ? `<p class="gate-hint">${esc(g.hint)}</p>` : "") + `</div>`);
     root.style.cssText = `--ox:${g.orb_x}%;--oy:${g.orb_y}%;--os:${g.orb_size}px;--d:${g.duration}ms`;
     document.body.append(root); w.classList.add("pre"); prepReveal();
@@ -198,29 +197,12 @@
     addEventListener("resize", () => { if (isOpen) layout(); });
   }
 
-  /* ---------- Thẻ nổi nối đường kẻ (màn hình rộng) ---------- */
-  function cards(card) {
-    const k = C.cards; if (!k.enabled) return;
-    const wrap = el("div", "ds-cards"), svg = svgEl("svg"), name = (($(".display-name") || {}).textContent || "").trim();
-    const st = el("div", "ds-c2", `<b>${esc(k.status_title)}</b><strong><i></i>${esc(name)}</strong><span>${esc(k.status_text)}${k.status_sub ? " · " + esc(k.status_sub) : ""}</span>`);
-    const mu = el("div", "ds-c2 idle", `<b>Âm nhạc</b><strong>${esc(C.music.title || "Nhạc nền")}</strong><span class="mu-s">${esc(C.music.artist)} · tạm dừng</span>`);
-    const paths = [svgEl("path"), svgEl("path")]; paths.forEach((p) => svg.append(p)); wrap.append(svg, st, mu); document.body.append(wrap);
-    const place = () => {
-      if (innerWidth < 1100) return; const r = card.getBoundingClientRect(), p = $(".ds-player"), pr = p && p.getBoundingClientRect();
-      const sx = Math.round(innerWidth * 0.5), sy = r.top + 4; st.style.left = sx + "px"; st.style.top = sy + "px";
-      paths[0].setAttribute("d", `M${r.right} ${r.top + r.height / 2} C ${r.right + 90} ${r.top + r.height / 2}, ${sx - 90} ${sy + 40}, ${sx} ${sy + 40}`);
-      if (pr) { const mx = pr.right - 230 - 10, my = pr.top - mu.offsetHeight - 70; mu.style.left = mx + "px"; mu.style.top = my + "px"; paths[1].setAttribute("d", `M${mx + 115} ${my + mu.offsetHeight} C ${mx + 115} ${my + mu.offsetHeight + 40}, ${pr.left + pr.width / 2} ${pr.top - 40}, ${pr.left + pr.width / 2} ${pr.top}`); }
-    };
-    place(); addEventListener("resize", place);
-    setInterval(() => { const a = window.__dsAudio, on = a && !a.paused; mu.classList.toggle("idle", !on); $(".mu-s", mu).textContent = (C.music.artist || "") + (on ? " · đang phát" : " · tạm dừng"); place(); }, 600);
-  }
-
   async function boot() {
     await loadConfig();
     if (C.effects.ripple) ripple();
     if (!isHome) { particles(C.effects.particles_inner); return; }
     const w = wall(); player(); clock(); particles(C.effects.particles);
-    const card = profileCard(); radial(card); cards(card); html.classList.add("ds-ready");
+    const card = profileCard(); radial(card); html.classList.add("ds-ready");
     const g = C.gate, show = g.enabled && g.once !== "never" && html.classList.contains("gate-on");
     if (show) { if (g.once === "always") try { sessionStorage.removeItem("gate_ok"); } catch (e) {} gate(w); }
     else { html.classList.remove("gate-on"); prepReveal(); runReveal(); }
