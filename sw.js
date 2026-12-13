@@ -3,7 +3,7 @@
    - Ảnh, font: dùng bản đã lưu ngay, rồi cập nhật ngầm cho lần sau.
    - Trang /profile: lưu sẵn trang + dữ liệu lúc cài đặt (xem WARM), và nhận tin nhắn {type:"warm-images", urls:[…]} từ profile/js/main.js để lưu sẵn ảnh của hồ sơ (ảnh model, fan name, nền…) → mở lại khi mất mạng vẫn thấy ảnh.
    - KHÔNG đụng vào /admin, /s/ (link rút gọn), /api/, /sw.js và mọi yêu cầu sang domain khác (bộ đếm, Giscus, Worker donate, Google đăng nhập…). */
-const VERSION = "v5", STATIC = `shinju-static-${VERSION}`, PAGES = `shinju-pages-${VERSION}`, OFFLINE = "/offline.html", MAX = 80;
+const VERSION = "v6", STATIC = `shinju-static-${VERSION}`, PAGES = `shinju-pages-${VERSION}`, OFFLINE = "/offline.html", MAX = 80;
 // Mở thẳng link ảnh (bất kỳ ảnh nào của site: /image, /post/photo, /assets…) trên thanh địa chỉ → hiện trang xem ảnh (giao diện kiểu Reddit). Chỉ áp dụng khi mở link ở tab/cửa sổ (gõ địa chỉ, bấm link, chuột phải → mở ảnh trong tab mới):
 // <img>, og:image, iframe, fetch… vẫn nhận file ảnh gốc. Thêm ?raw=1 vào link để luôn lấy ảnh gốc.
 const IMG_LINK = /\.(?:webp|png|jpe?g|gif|avif|svg)$/i, VIEWER = "/assets/viewer/index.html";

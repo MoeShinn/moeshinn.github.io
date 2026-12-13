@@ -19,7 +19,7 @@
     ["linkpool", "Kho liên kết", "/admin/linkpool/"],
     ["stats", "Số liệu", "/admin/stats/"],
     ["status", "Trạng thái", "/admin/status/"],
-    ["setting", "Cài đặt", "/admin/setting/"],
+    ["ui", "Giao diện", "/admin/ui/"], ["setting", "Cài đặt", "/admin/setting/"],
   ];
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

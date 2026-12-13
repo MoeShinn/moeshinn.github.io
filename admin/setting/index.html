@@ -2,7 +2,7 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Cài đặt</title>
 <link rel="stylesheet" href="/admin/css/admin.css">
-<script src="/js/theme.js" data-manual></script></head>
+</head>
 <body><div id="app"></div><div id="toast"></div>
 <script src="/admin/js/core.js"></script>
 <script src="/post/js/render.js"></script>
@@ -43,13 +43,11 @@ const toPng = (file, size) => new Promise((res, rej) => {
     c.getContext("2d").drawImage(im, (w - m) / 2, (h - m) / 2, m, m, 0, 0, size, size);
     URL.revokeObjectURL(u); res(c.toDataURL("image/png").split(",")[1]); };
   im.onerror = () => rej(new Error("Không đọc được ảnh favicon")); im.src = u; });
-const themeOpts = (sel, withDef) => (withDef ? `<option value="" ${!sel ? "selected" : ""}>(Dùng nền mặc định của web)</option>` : "") + ShinjuTheme.list.map(([k, l]) => `<option value="${k}" ${sel === k ? "selected" : ""}>${l}</option>`).join("");
 const mergeTg = (t = {}) => ({ login: true, loginFail: true, ...t, views: { enabled: false, thresholds: [100, 500, 1000], ...t.views }, downloads: { enabled: false, thresholds: [50, 100, 500], ...t.downloads } });
 const DEF = {
   giscus: { enabled: true, repo: "MoeShinn/giscus-data", repoId: "", category: "Bình luận", categoryId: "", mapping: "pathname" },
   announcement: { enabled: false, text: "", url: "", expires: "" },
   maintenance: { enabled: false, message: "Trang web đang được cập nhật, vui lòng quay lại sau." },
-  theme: { default: "none", intensity: 0.7, wash: 0.6, dim: 0, forceMotion: false, pages: { home: "", post: "", product: "", download: "", channel: "", donate: "" } },
   seo: AdminSeo.DEFAULT,
   telegram: mergeTg(),
   blog: { featuredCount: 10, featuredTitle: "", recentCount: 10 },
@@ -60,8 +58,7 @@ Admin.boot({ id: "setting", title: "Cài đặt", async render(main) {
   let S, D;
   try { [S, D] = await Promise.all([Admin.readJson("site-settings.json", DEF), Admin.readJson("data.json")]); }
   catch (e) { main.innerHTML = `<h2>Cài đặt</h2><p class="err">${esc(e.message)}</p>`; return; }
-  S = { ...DEF, ...S, seo: AdminSeo.merge(S.seo), telegram: mergeTg(S.telegram), blog: { ...DEF.blog, ...S.blog }, giscus: { ...DEF.giscus, ...S.giscus }, announcement: { ...DEF.announcement, ...S.announcement }, maintenance: { ...DEF.maintenance, ...S.maintenance },
-    theme: { ...DEF.theme, ...S.theme, pages: { ...DEF.theme.pages, ...((S.theme || {}).pages) } } };
+  S = { ...DEF, ...S, seo: AdminSeo.merge(S.seo), telegram: mergeTg(S.telegram), blog: { ...DEF.blog, ...S.blog }, giscus: { ...DEF.giscus, ...S.giscus }, announcement: { ...DEF.announcement, ...S.announcement }, maintenance: { ...DEF.maintenance, ...S.maintenance } };
   const chk = (id, v, t) => `<label class="row"><input type="checkbox" id="${id}" ${v ? "checked" : ""}>${t}</label>`;
   main.innerHTML = `<h2>Cài đặt</h2>
   <p><button type="button" class="ghost" data-json="site-settings.json">Sửa file site-settings.json</button> <button type="button" class="ghost" data-json="data.json">Sửa file data.json (menu, nút trang chủ…)</button></p>
@@ -72,6 +69,7 @@ Admin.boot({ id: "setting", title: "Cài đặt", async render(main) {
     <img id="av_prev" src="${esc(D.profile?.avatar || "")}" width="72" height="72" alt="" style="border-radius:50%;object-fit:cover;background:#0a1626">
     <label class="row" style="margin-top:8px"><input type="checkbox" id="pf_online" ${D.profile?.showOnline === false ? "" : "checked"}>Hiện chấm tròn "đang online" ở góc avatar</label>
     <label>Màu chấm online<input id="pf_color" type="color" value="${esc(D.profile?.statusColor || "#3ddc3d")}" style="height:38px;padding:2px"></label>
+    <p class="hint">Cổng vào, nhạc nền, đồng hồ, menu xòe, hiệu ứng click… chỉnh ở mục <a href="/admin/ui/">Giao diện</a>.</p>
     <label class="row" style="margin-top:8px"><input type="checkbox" id="av_logo" ${(D.nav?.logo || "") === (D.profile?.avatar || "") ? "checked" : ""}>Dùng luôn ảnh này làm logo ở thanh menu</label></div>
   <div class="card"><h3>SEO từng trang &amp; favicon</h3>
     <label>Tên site<input id="seo_name" value="${esc(S.seo.siteName)}"></label>
@@ -94,15 +92,6 @@ Admin.boot({ id: "setting", title: "Cài đặt", async render(main) {
     <label>Tiêu đề mục nổi bật (để trống: dùng "🔥 Top bài đăng nổi bật"), ví dụ: Top 3 bài được xem nhiều nhất<input id="bl_t" maxlength="60" value="${esc(S.blog.featuredTitle)}"></label>
     <label>Số bài mới hiển thị trước khi bấm "Xem tất cả" (1–50)<input id="bl_r" type="number" min="1" max="50" value="${esc(S.blog.recentCount)}"></label>
     <p class="hint">Để tiết kiệm dữ liệu cho người xem, danh sách chỉ hiện bài mới nhất; bấm "Xem tất cả bài đăng" mới hiện hết. Lượt xem chỉ được tải cho các bài mới nhất.</p></div>
-  <div class="card"><h3>Giao diện / nền động</h3>
-    <div id="fxprev" style="position:relative;height:170px;border-radius:10px;overflow:hidden;background:linear-gradient(#050b16,#10243f);margin-bottom:12px"></div>
-    <label>Nền mặc định cho cả web<select id="th_def">${themeOpts(S.theme.default, false)}</select></label>
-    ${Object.entries(PAGES).map(([k, l]) => `<label>${l}<select id="th_${k}">${themeOpts(S.theme.pages[k], true)}</select></label>`).join("")}
-    <label>Độ đậm của hiệu ứng: <b id="th_iv">${Math.round((S.theme.intensity || 0.7) * 100)}</b>% (thấp hơn = dịu mắt hơn)<input id="th_int" type="range" min="20" max="100" step="5" value="${Math.round((S.theme.intensity || 0.7) * 100)}"></label>
-    <label>Phủ màu nền theo theme: <b id="th_wv">${Math.round((S.theme.wash ?? 0.6) * 100)}</b>% (nền ảnh sáng thì tăng lên để thấy rõ hiệu ứng)<input id="th_wash" type="range" min="0" max="100" step="5" value="${Math.round((S.theme.wash ?? 0.6) * 100)}"></label>
-    <label>Làm tối nền chung: <b id="th_dv">${Math.round((S.theme.dim || 0) * 100)}</b>% (áp dụng cả khi không chọn theme, giúp bớt chói trắng)<input id="th_dim" type="range" min="0" max="70" step="5" value="${Math.round((S.theme.dim || 0) * 100)}"></label>
-    <label class="row"><input type="checkbox" id="th_force" ${S.theme.forceMotion ? "checked" : ""}>Luôn chạy chuyển động dù thiết bị đang bật "giảm chuyển động" (Windows: tắt hiệu ứng hoạt cảnh)</label>
-    <p class="hint">Chọn nền thì khung phía trên chạy thử ngay. Hiệu ứng tự giảm số hạt trên điện thoại, tạm dừng khi chuyển tab và đứng yên nếu người xem bật "giảm chuyển động" trong thiết bị.</p></div>
   <div class="card"><h3>Thông báo qua Telegram</h3>
     <label class="row"><input type="checkbox" id="tg_login" ${S.telegram.login ? "checked" : ""}>Báo mỗi lần có người đăng nhập admin</label>
     <label class="row"><input type="checkbox" id="tg_fail" ${S.telegram.loginFail ? "checked" : ""}>Báo khi bị nhập sai mật khẩu 5 lần (bị khóa tạm)</label>
@@ -128,7 +117,7 @@ Admin.boot({ id: "setting", title: "Cài đặt", async render(main) {
   <details class="card"><summary>Nâng cao</summary>
     <p class="hint">Đổi favicon, tên site hay mô tả mặc định chỉ cập nhật 5 trang chính. Các trang bài viết / download đã đăng trước đó vẫn giữ bản cũ. Bấm nút dưới sau khi <b>đã Lưu</b> để làm mới tất cả trang đó trong một commit (bài đăng mới luôn dùng cài đặt mới nhất).</p>
     <button type="button" class="ghost" id="rb">Làm mới trang bài viết và download</button> <span class="hint" id="rbs"></span></details>
-  <p class="hint">Lưu ý: nền động và SEO có hiệu lực sau khi lưu (khoảng 1 phút). Các mục thông báo, bảo trì và bình luận đã được lưu vào <code>site-settings.json</code>, nhưng web công khai sẽ đọc chúng ở các giai đoạn sau.</p>
+  <p class="hint">Lưu ý: SEO có hiệu lực sau khi lưu (khoảng 1 phút). Các mục thông báo, bảo trì và bình luận đã được lưu vào <code>site-settings.json</code>, nhưng web công khai sẽ đọc chúng ở các giai đoạn sau.</p>
   <button id="save">Lưu thay đổi</button>`;
   $("#av_file").onchange = (e) => { const f = e.target.files[0]; if (f) $("#av_prev").src = URL.createObjectURL(f); };
   const drawFav = async () => { const f = $("#fav").files[0]; if (!f) return; try { const d = await toIcon(f, 96, "icon", favOpts()); $("#favprev").src = "data:image/png;base64," + d; } catch (e) { /* bỏ qua */ } };
@@ -148,15 +137,6 @@ Admin.boot({ id: "setting", title: "Cài đặt", async render(main) {
     } catch (e) { st.textContent = ""; Admin.toast(e.message, true); }
     b.disabled = false;
   };
-  let stopFx = () => {};
-  let curFx = S.theme.default;
-  const preview = (n = curFx) => { curFx = n; stopFx(); stopFx = ShinjuTheme.mount($("#fxprev"), n, { intensity: $("#th_int").value / 100, wash: $("#th_wash").value / 100, dim: $("#th_dim").value / 100, force: $("#th_force").checked }); };
-  $("#th_int").oninput = () => { $("#th_iv").textContent = $("#th_int").value; preview(); };
-  $("#th_wash").oninput = () => { $("#th_wv").textContent = $("#th_wash").value; preview(); };
-  $("#th_dim").oninput = () => { $("#th_dv").textContent = $("#th_dim").value; preview(); };
-  $("#th_force").onchange = () => preview();
-  main.querySelectorAll("select[id^=th_]").forEach((el) => (el.onchange = () => preview(el.value || $("#th_def").value)));
-  preview(S.theme.default);
   $("#save").onclick = async () => {
     const b = $("#save"); b.disabled = true;
     const val = (i) => $("#" + i).value.trim();
@@ -164,7 +144,7 @@ Admin.boot({ id: "setting", title: "Cài đặt", async render(main) {
     S.announcement = { enabled: $("#an_on").checked, text: val("an_text"), url: val("an_url"), expires: val("an_exp") };
     S.maintenance = { enabled: $("#mt_on").checked, message: val("mt_msg") };
     S.giscus = { ...S.giscus, enabled: $("#gc_on").checked, repo: val("gc_repo"), repoId: val("gc_rid"), category: val("gc_cat"), categoryId: val("gc_cid") };
-    S.theme = { default: val("th_def"), intensity: $("#th_int").value / 100, wash: $("#th_wash").value / 100, dim: $("#th_dim").value / 100, forceMotion: $("#th_force").checked, pages: Object.fromEntries(Object.keys(PAGES).map((k) => [k, val("th_" + k)])) };
+    delete S.theme; // đã bỏ nền động
     const th = (id) => [...new Set($(id).value.split(/[,\s]+/).map(Number).filter((n) => n > 0))].sort((a, b) => a - b);
     S.telegram = { login: $("#tg_login").checked, loginFail: $("#tg_fail").checked, views: { enabled: $("#tg_v").checked, thresholds: th("#tg_vt") }, downloads: { enabled: $("#tg_d").checked, thresholds: th("#tg_dt") } };
     const num = (id, d, lo, hi) => { const n = Math.round(Number($("#" + id).value)); return Number.isFinite(n) && $("#" + id).value !== "" ? Math.min(hi, Math.max(lo, n)) : d; };

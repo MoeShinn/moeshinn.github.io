@@ -80,6 +80,7 @@ body.ds .site-footer{color:rgba(11,58,83,.6)}
   html:not(.ds-force) .rv{opacity:1;transform:none;filter:none}
   html:not(.ds-force) *{animation-duration:.01ms!important}
   html:not(.ds-force) .gate-half{transition:none}html:not(.ds-force) .gate.go .gate-a,html:not(.ds-force) .gate.go .gate-b{transform:none}
+  html .playing .pl-eq i{animation-duration:.9s!important;animation-iteration-count:infinite!important}
   html:not(.ds-force) .gate-light{display:none}html:not(.ds-force) .gate.go{opacity:0;transition:opacity .6s ease .1s}}
 
 /* ================= SKIN SÁNG CHO CÁC TRANG CON ================= */
@@ -203,3 +204,4 @@ body.ds-home .ds-clock{top:auto;bottom:16px;z-index:6}
 .gate.go .gate-light{animation:lightpass calc(var(--d) + .3s) ease-in-out forwards}
 @keyframes lightpass{0%{opacity:0}30%{opacity:1}62%{opacity:1}100%{opacity:0}}
 .gate.fade .gate-light{display:none}
+.ds-ri .lt{font:700 1.25rem 'Baloo 2',sans-serif;color:var(--ink)}

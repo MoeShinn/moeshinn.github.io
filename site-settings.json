@@ -17,23 +17,6 @@
     "enabled": false,
     "message": "Trang web đang được xây dựng, vui lòng quay lại sau nha :3"
   },
-  "theme": {
-    "default": "stars",
-    "intensity": 0.85,
-    "wash": 0.2,
-    "dim": 0.25,
-    "forceMotion": true,
-    "pages": {
-      "home": "stars",
-      "post": "fireflies",
-      "product": "aurora",
-      "tool": "",
-      "download": "aurora",
-      "channel": "stars",
-      "profile": "",
-      "donate": "snow"
-    }
-  },
   "seo": {
     "siteUrl": "https://shinn.210z.dev",
     "siteName": "Shinn Koe",

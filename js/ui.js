@@ -174,7 +174,7 @@
     async function build() {
       built = true;
       const inner = Object.values(C.menu || {}).filter((m) => m && typeof m === "object" && m.href);
-      inner.forEach((m) => { const a = el("a", "ds-ri in", `<img src="${esc(m.img)}" alt="" draggable="false">`); a.href = m.href; a.dataset.tip = m.label || ""; a.setAttribute("aria-label", m.label || ""); items.push({ a, ring: 0 }); });
+      inner.forEach((m) => { const a = el("a", "ds-ri in", (m.img ? `<img src="${esc(m.img)}" alt="" draggable="false">` : `<span class="lt">${esc(String(m.label || "?").trim().charAt(0))}</span>`)); a.href = m.href; a.dataset.tip = m.label || ""; a.setAttribute("aria-label", m.label || ""); items.push({ a, ring: 0 }); });
       if (C.channels.enabled) {
         try {
           const d = window.siteJSON ? await window.siteJSON(C.channels.source) : await (await fetch(C.channels.source)).json(), icons = window.MEDIA_ICONS || {};
@@ -222,7 +222,8 @@
     const card = profileCard(); radial(card); html.classList.add("ds-ready");
     const g = C.gate, always = g.once === "always";
     try { if (always) localStorage.setItem("ds_gate_always", "1"); else localStorage.removeItem("ds_gate_always"); } catch (e) {}
-    const show = g.enabled && g.once !== "never" && (html.classList.contains("gate-on") || (always && html.hasAttribute("data-human")));
+    const force = /[?&]gate(=|&|$)/.test(location.search), want = force || (g.enabled && g.once !== "never");
+    const show = want && (html.classList.contains("gate-on") || ((always || force) && html.hasAttribute("data-human")));
     if (show) { html.classList.add("gate-on"); gate(w); }
     else { html.classList.remove("gate-on"); prepReveal(); runReveal(); }
   }
