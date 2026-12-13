@@ -13,7 +13,7 @@ hint     = ""                # Chữ nhỏ dưới huy hiệu (để trống = k
 orb_x    = 50                # Vị trí huy hiệu theo chiều ngang (0-100, tính theo % màn hình)
 orb_y    = 58                # Vị trí huy hiệu theo chiều dọc  (0-100)
 orb_size = 190               # Kích thước huy hiệu (px) trên máy tính
-duration = 1400              # Thời gian chuyển cảnh (mili giây)
+duration = 1700              # Thời gian chuyển cảnh (mili giây)
 
 [music]                      # Nhạc nền, bắt đầu phát khi bấm huy hiệu (trình duyệt chỉ cho phát sau khi người dùng chạm)
 enabled  = true
@@ -33,7 +33,6 @@ show_date = true             # Hiện thêm ngày/tháng
 
 [effects]
 ripple    = true             # Vòng sóng khi click/chạm
-tilt      = true             # Thẻ nghiêng nhẹ theo chuột (chỉ máy tính)
 particles = 24               # Số bong bóng + tia sáng bay ở trang chủ (0 = tắt; máy yếu nên để 12-20)
 particles_inner = 14         # Như trên nhưng cho các trang còn lại
 reveal    = true             # Các phần tử hiện dần lần lượt khi vào trang
@@ -43,11 +42,39 @@ cyan = "#19c3e6"
 aqua = "#7fe9f2"
 ink  = "#0b3a53"             # Màu chữ chính
 
-[radial]                     # Nút tròn góc dưới-trái, bấm để xòe menu liên kết (lấy từ danh sách nút của trang chủ)
-enabled = true
+[profile]                    # Thẻ hồ sơ nhỏ ở góc trái trang chủ (tên + ảnh lấy từ trang chủ). Bấm vào thẻ để xòe menu.
+status_text = "Đang online"  # Chữ trong viên trạng thái dưới tên
 
-[cards]                      # Thẻ nổi nối bằng đường kẻ ở bên phải thẻ hồ sơ (chỉ hiện trên màn hình rộng)
+# Vòng TRONG của menu xòe = danh mục của web. Thêm/bớt/đổi thứ tự bằng cách sửa các khối [menu.xxx] bên dưới.
+# img = ảnh biểu tượng (đang là ảnh tạm trong assets/menu/ — thay bằng ảnh của bạn, giữ nguyên tên file hoặc sửa đường dẫn ở đây).
+# Khi rê chuột vào, chữ "label" hiện chéo phía trên-phải con trỏ.
+[menu.donate]
+label = "Donate"
+href  = "/donate/"
+img   = "/assets/menu/donate.webp"
+[menu.post]
+label = "Bài đăng"
+href  = "/post/"
+img   = "/assets/menu/post.webp"
+[menu.shop]
+label = "Cửa hàng"
+href  = "/product/"
+img   = "/assets/menu/shop.webp"
+[menu.tool]
+label = "Tool"
+href  = "/tool/"
+img   = "/assets/menu/tool.webp"
+[menu.vtuber]
+label = "Hồ sơ Vtuber"
+href  = "/profile/"
+img   = "/assets/menu/vtuber.webp"
+
+[channels]                   # Vòng NGOÀI của menu xòe = các kênh (YouTube, Telegram, Discord…)
+enabled = true
+source  = "/channel/data.json"   # Sửa danh sách kênh ở /admin → Kênh, không cần sửa ở đây
+
+[cards]                      # Thẻ nổi nối bằng đường kẻ (chỉ hiện trên màn hình rộng từ 1100px)
 enabled      = true
 status_title = "Trạng thái"
 status_text  = "Đang online"
-status_sub   = "Waku waku!"
+status_sub   = ""            # Dòng phụ (để trống = không hiện)

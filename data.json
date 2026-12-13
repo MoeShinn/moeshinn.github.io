@@ -41,13 +41,6 @@
   },
   "buttons": [
     {
-      "id": "social",
-      "icon": "youtube",
-      "url": "channel",
-      "style": "#63B3ED",
-      "label": "Mạng Xã Hội"
-    },
-    {
       "id": "donate",
       "icon": "",
       "url": "donate",
