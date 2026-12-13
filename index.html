@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <script>(function(){try{var d=document.documentElement;if(location.pathname==="/"&&!/bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|perplexity|claude|gemini|chatgpt|bytespider/i.test(navigator.userAgent||"")&&navigator.webdriver!==true&&sessionStorage.getItem("gate_ok")!=="1"){d.classList.add("gate-on");setTimeout(function(){d.classList.remove("gate-on")},7000)}}catch(e){}})()</script>
+  <script>(function(){try{var d=document.documentElement;if(location.pathname==="/"&&!/bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|perplexity|claude|gemini|chatgpt|bytespider/i.test(navigator.userAgent||"")&&navigator.webdriver!==true){d.setAttribute("data-human","1");if(sessionStorage.getItem("gate_ok")!=="1"||localStorage.getItem("ds_gate_always")==="1"){d.classList.add("gate-on");setTimeout(function(){d.classList.remove("gate-on")},7000)}}}catch(e){}})()</script>
   <!-- seo:start -->
   <title>Shinn Koe</title>
   <meta name="description" content="Shinn Koe cung cấp các liên kết mạng xã hội, thông tin ủng hộ và các bài đăng blog mới nhất trên trang cá nhân chính thức." />

@@ -76,7 +76,11 @@ body.ds .site-footer{color:rgba(11,58,83,.6)}
 .ds-player input[type=range]{width:100%;height:5px;accent-color:var(--cy);cursor:pointer}
 .pl-vol{display:flex;align-items:center;gap:8px;font-size:.9rem}
 @media (max-width:640px){.ds-player{left:12px;right:12px;width:auto;max-width:none;bottom:68px}body.ds-card .page{margin-bottom:130px}body.ds-card .display-name{font-size:2.1rem}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}*{animation-duration:.01ms!important}.gate-half{transition-duration:.01ms!important}}
+@media (prefers-reduced-motion:reduce){
+  html:not(.ds-force) .rv{opacity:1;transform:none;filter:none}
+  html:not(.ds-force) *{animation-duration:.01ms!important}
+  html:not(.ds-force) .gate-half{transition:none}html:not(.ds-force) .gate.go .gate-a,html:not(.ds-force) .gate.go .gate-b{transform:none}
+  html:not(.ds-force) .gate-light{display:none}html:not(.ds-force) .gate.go{opacity:0;transition:opacity .6s ease .1s}}
 
 /* ================= SKIN SÁNG CHO CÁC TRANG CON ================= */
 @view-transition{navigation:auto}

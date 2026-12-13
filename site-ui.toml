@@ -6,7 +6,7 @@
 
 [gate]                       # Màn hình cổng kiểu Genshin ở trang chủ
 enabled  = true              # false = tắt hẳn cổng, vào thẳng trang chủ
-once     = "session"         # "session" = chỉ hiện 1 lần mỗi lần mở web | "always" = lần nào vào trang chủ cũng hiện
+once     = "session"         # "session" = chỉ hiện 1 lần mỗi lần mở web (tab) | "always" = LẦN NÀO vào trang chủ cũng hiện cổng | "never" = không bao giờ hiện
 mode     = "doors"           # "doors" = cửa tách 2 bên (điện thoại: tách trên/dưới) | "fade" = mờ dần
 title    = "Shinn Koe"       # Chữ lớn phía trên huy hiệu
 hint     = ""                # Chữ nhỏ dưới huy hiệu (để trống = không hiện chữ nào)
@@ -32,6 +32,7 @@ hour12   = false             # true = 12 giờ (AM/PM)
 show_date = true             # Hiện thêm ngày/tháng
 
 [effects]
+respect_reduced_motion = true   # true = máy bật "giảm chuyển động" thì web giảm hiệu ứng (tốt cho người nhạy cảm) | false = bỏ qua cài đặt đó, luôn chạy đầy đủ hiệu ứng
 click       = "feather"   # Hiệu ứng khi click/chạm: "feather" = lông vũ bung ra | "ring" = vòng sóng | "none" = tắt
 click_count = 9           # Số chiếc lông mỗi lần click (3-16)
 particles = 24               # Số bong bóng + tia sáng bay ở trang chủ (0 = tắt; máy yếu nên để 12-20)

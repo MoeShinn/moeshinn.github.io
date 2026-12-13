@@ -10,7 +10,7 @@
     channels: { enabled: true, source: "/channel/data.json" },
     music: { enabled: false, url: "", title: "", artist: "", volume: 0.5, loop: true, autoplay_after_gate: true },
     clock: { enabled: true, label: "VN", timezone: "Asia/Ho_Chi_Minh", hour12: false, show_date: true },
-    effects: { click: "feather", click_count: 9, particles: 24, particles_inner: 14, reveal: true },
+    effects: { respect_reduced_motion: true, click: "feather", click_count: 9, particles: 24, particles_inner: 14, reveal: true },
     colors: { cyan: "#19c3e6", aqua: "#7fe9f2", ink: "#0b3a53" },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" ? merge(a[k] || {}, b[k]) : b[k]; return a; };
@@ -18,7 +18,8 @@
   const el = (tag, cls, inner) => { const e = document.createElement(tag); if (cls) e.className = cls; if (inner) e.innerHTML = inner; return e; };
   const NS = "http://www.w3.org/2000/svg", svgEl = (t, cls) => { const e = document.createElementNS(NS, t); if (cls) e.setAttribute("class", cls); return e; };
   const $ = (q, r = document) => r.querySelector(q);
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+  let still = reduceMQ.matches;
   const isHome = document.body.classList.contains("ds-home");
   const mobile = () => innerWidth <= 640;
   let audio = null;
@@ -28,6 +29,7 @@
       const r = await Promise.race([fetch("/site-ui.toml", { cache: "no-cache" }), new Promise((_, no) => setTimeout(no, 2500))]);
       if (r.ok && window.parseTOML) merge(C, window.parseTOML(await r.text()));
     } catch (e) { /* dùng giá trị mặc định */ }
+    if (C.effects.respect_reduced_motion === false) { still = false; html.classList.add("ds-force"); } else still = reduceMQ.matches;
     const s = html.style, c = C.colors; s.setProperty("--cy", c.cyan); s.setProperty("--aq", c.aqua); s.setProperty("--ink", c.ink);
   }
 
@@ -61,7 +63,7 @@
     const orb = $(".gate-orb", root);
     orb.addEventListener("click", () => {
       if (root.classList.contains("go")) return;
-      try { sessionStorage.setItem("gate_ok", "1"); } catch (e) {}
+      if (g.once !== "always") try { sessionStorage.setItem("gate_ok", "1"); } catch (e) {}
       if (C.music.autoplay_after_gate && audio) audio.play().catch(() => {});
       const r = orb.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 18);
       root.classList.add("go"); html.classList.remove("gate-on"); w.classList.remove("pre");
@@ -218,8 +220,10 @@
     if (!isHome) { particles(C.effects.particles_inner); return; }
     const w = wall(); player(); clock(); particles(C.effects.particles);
     const card = profileCard(); radial(card); html.classList.add("ds-ready");
-    const g = C.gate, show = g.enabled && g.once !== "never" && html.classList.contains("gate-on");
-    if (show) { if (g.once === "always") try { sessionStorage.removeItem("gate_ok"); } catch (e) {} gate(w); }
+    const g = C.gate, always = g.once === "always";
+    try { if (always) localStorage.setItem("ds_gate_always", "1"); else localStorage.removeItem("ds_gate_always"); } catch (e) {}
+    const show = g.enabled && g.once !== "never" && (html.classList.contains("gate-on") || (always && html.hasAttribute("data-human")));
+    if (show) { html.classList.add("gate-on"); gate(w); }
     else { html.classList.remove("gate-on"); prepReveal(); runReveal(); }
   }
   boot();
