@@ -32,7 +32,8 @@ hour12   = false             # true = 12 giờ (AM/PM)
 show_date = true             # Hiện thêm ngày/tháng
 
 [effects]
-ripple    = true             # Vòng sóng khi click/chạm
+click       = "feather"   # Hiệu ứng khi click/chạm: "feather" = lông vũ bung ra | "ring" = vòng sóng | "none" = tắt
+click_count = 9           # Số chiếc lông mỗi lần click (3-16)
 particles = 24               # Số bong bóng + tia sáng bay ở trang chủ (0 = tắt; máy yếu nên để 12-20)
 particles_inner = 14         # Như trên nhưng cho các trang còn lại
 reveal    = true             # Các phần tử hiện dần lần lượt khi vào trang

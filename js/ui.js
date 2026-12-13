@@ -10,7 +10,7 @@
     channels: { enabled: true, source: "/channel/data.json" },
     music: { enabled: false, url: "", title: "", artist: "", volume: 0.5, loop: true, autoplay_after_gate: true },
     clock: { enabled: true, label: "VN", timezone: "Asia/Ho_Chi_Minh", hour12: false, show_date: true },
-    effects: { ripple: true, particles: 24, particles_inner: 14, reveal: true },
+    effects: { click: "feather", click_count: 9, particles: 24, particles_inner: 14, reveal: true },
     colors: { cyan: "#19c3e6", aqua: "#7fe9f2", ink: "#0b3a53" },
   };
   const merge = (a, b) => { for (const k in b) a[k] = b[k] && typeof b[k] === "object" ? merge(a[k] || {}, b[k]) : b[k]; return a; };
@@ -52,7 +52,7 @@
   /* ---------- Cổng ---------- */
   function gate(w) {
     const g = C.gate, root = el("div", "gate" + (g.mode === "fade" ? " fade" : ""),
-      `<div class="gate-half gate-a"></div><div class="gate-half gate-b"></div><div class="gate-ui">` +
+      `<div class="gate-light"></div><div class="gate-half gate-a"></div><div class="gate-half gate-b"></div><div class="gate-ui">` +
       (g.title ? `<h1 class="gate-title">${esc(g.title)}</h1>` : "") +
       `<button type="button" class="gate-orb" aria-label="${esc(g.hint || g.title || "Vào trang")}"><img src="/assets/gate/orb.webp" alt="" draggable="false"></button>` +
       (g.hint ? `<p class="gate-hint">${esc(g.hint)}</p>` : "") + `</div>`);
@@ -70,11 +70,26 @@
     }, { once: true });
   }
 
-  /* ---------- Vòng sóng khi click ---------- */
-  function ripple() {
+  /* ---------- Hiệu ứng click: lông vũ bung ra rồi rơi nhẹ (hoặc "ring" = vòng sóng cũ, "none" = tắt) ---------- */
+  function clickFx() {
+    const mode = C.effects.ripple === false ? "none" : C.effects.click;
+    if (mode === "none" || still) return;
+    if (mode === "ring") {
+      document.addEventListener("pointerdown", (e) => { const r = el("span", "rip"); r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px"; document.body.append(r); r.addEventListener("animationend", () => r.remove()); }, { passive: true });
+      return;
+    }
+    const srcs = Array.from({ length: 7 }, (_, i) => `/assets/fx/feather-${i + 1}.webp`); srcs.forEach((s) => { new Image().src = s; });
+    let live = 0;
     document.addEventListener("pointerdown", (e) => {
-      const r = el("span", "rip"); r.style.left = e.clientX + "px"; r.style.top = e.clientY + "px";
-      document.body.append(r); r.addEventListener("animationend", () => r.remove());
+      const n = Math.max(3, Math.min(16, +C.effects.click_count || 9)), base = mobile() ? 30 : 42;
+      for (let i = 0; i < n && live < 80; i++) {
+        const f = new Image(); f.src = srcs[(Math.random() * srcs.length) | 0]; f.className = "ds-ft"; f.alt = ""; f.draggable = false;
+        f.style.cssText = `width:${Math.round(base * (0.7 + Math.random() * 0.7))}px;left:${e.clientX}px;top:${e.clientY}px`; document.body.append(f); live++;
+        const ang = Math.random() * 6.283, dist = 45 + Math.random() * 95, dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist - 20;
+        const fall = 70 + Math.random() * 130, sway = (Math.random() - 0.5) * 70, r0 = (Math.random() - 0.5) * 120, r1 = r0 + (Math.random() - 0.5) * 220, r2 = r1 + (Math.random() - 0.5) * 160;
+        const at = (x, y, r, s, o, t) => ({ offset: t, transform: `translate(-50%,-50%) translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`, opacity: o });
+        f.animate([at(0, 0, r0, 0.3, 0, 0), at(dx * 0.6, dy * 0.6, (r0 + r1) / 2, 1, 1, 0.14), at(dx, dy, r1, 1, 1, 0.45), at(dx * 1.1 + sway, dy + fall, r2, 0.95, 0, 1)], { duration: 1500 + Math.random() * 900, easing: "cubic-bezier(.22,.6,.3,1)" }).onfinish = () => { f.remove(); live--; };
+      }
     }, { passive: true });
   }
 
@@ -199,7 +214,7 @@
 
   async function boot() {
     await loadConfig();
-    if (C.effects.ripple) ripple();
+    clickFx();
     if (!isHome) { particles(C.effects.particles_inner); return; }
     const w = wall(); player(); clock(); particles(C.effects.particles);
     const card = profileCard(); radial(card); html.classList.add("ds-ready");
