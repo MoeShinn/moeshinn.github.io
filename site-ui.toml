@@ -33,10 +33,10 @@ show_date = true
 
 [effects]
 respect_reduced_motion = true   # true = máy bật "giảm chuyển động" thì web giảm hiệu ứng | false = luôn chạy đầy đủ
-click       = "ring"   # Hiệu ứng khi click/chạm: "feather" = lông vũ | "ring" = vòng sóng | "none" = tắt
+click       = "feather"   # Hiệu ứng khi click/chạm: "feather" = lông vũ | "ring" = vòng sóng | "none" = tắt
 click_count = 9           # Số chiếc lông mỗi lần click (3-16)
 particles = 24               # Số bong bóng + tia sáng bay ở trang chủ (0 = tắt)
-particles_inner = 14         # Như trên nhưng cho các trang còn lại
+particles_inner = 16         # Như trên nhưng cho các trang còn lại
 reveal    = true             # Các phần tử hiện dần lần lượt khi vào trang
 
 [colors]                     # Màu chủ đạo (mã hex)
@@ -45,7 +45,7 @@ aqua = "#7fe9f2"
 ink  = "#0b3a53"             # Màu chữ chính
 
 [profile]                    # Thẻ hồ sơ nhỏ ở góc trái trang chủ (tên + ảnh lấy từ mục Cài đặt). Bấm vào thẻ để xòe menu.
-status_text = "Đang bận"  # Chữ trong viên trạng thái dưới tên
+status_text = "Dev mới nhú"  # Chữ trong viên trạng thái dưới tên
 
 # Vòng TRONG của menu xòe = danh mục của web. Mỗi khối [menu.xxx] là một biểu tượng, theo thứ tự từ trên xuống.
 # img = ảnh biểu tượng. Khi rê chuột vào, chữ "label" hiện chéo phía trên-phải con trỏ.
