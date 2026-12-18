@@ -104,17 +104,20 @@
     size(); addEventListener("resize", size);
     const mk = (init) => ({ x: Math.random() * W, y: init ? Math.random() * H : H + 40, r: (4 + Math.random() * 14) * dpr, v: (0.25 + Math.random() * 0.6) * dpr, ph: Math.random() * 6.28, star: Math.random() < 0.45 });
     const ps = Array.from({ length: n }, () => mk(true));
-    document.addEventListener("visibilitychange", () => { off = document.hidden; if (!off) loop(); });
-    (function loop() {
-      if (off) return; ctx.clearRect(0, 0, W, H);
+    let running = false;
+    const frame = () => {
+      if (off) { running = false; return; } ctx.clearRect(0, 0, W, H);
       ps.forEach((p, i) => {
         p.y -= p.v; p.ph += 0.02; p.x += Math.sin(p.ph) * 0.4 * dpr; if (p.y < -40) ps[i] = mk(false);
         ctx.globalAlpha = 0.45 + 0.3 * Math.sin(p.ph * 2);
         if (p.star) { const s = p.r * 0.8; ctx.fillStyle = "#fff"; ctx.strokeStyle = C.colors.aqua; ctx.lineWidth = dpr; ctx.beginPath(); ctx.moveTo(p.x, p.y - s); ctx.quadraticCurveTo(p.x, p.y, p.x + s, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + s); ctx.quadraticCurveTo(p.x, p.y, p.x - s, p.y); ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - s); ctx.fill(); ctx.stroke(); }
         else { ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.fillStyle = "rgba(127,233,242,.18)"; ctx.lineWidth = 1.5 * dpr; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill(); ctx.stroke(); }
       });
-      requestAnimationFrame(loop);
-    })();
+      requestAnimationFrame(frame);
+    };
+    const start = () => { if (!running) { running = true; frame(); } };
+    document.addEventListener("visibilitychange", () => { off = document.hidden; if (!off) start(); });
+    start();
   }
 
   /* ---------- Đồng hồ ---------- */
